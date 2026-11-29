@@ -19,3 +19,7 @@ GOVERNANCE file (Google-run, inferred). The data model can be updated "directly
 by the language model during generation"; `sendDataModel` returns the full model
 to the creating agent. Docs still do not say bound values are hidden from the
 model.
+
+Updated 2026-11-29: agent-sdk 0.12.1, core 0.7.1, CLI v0.5.0, Swift 0.12.0
+(23 Nov). Roadmap unchanged (v1.0 Current). Gemini Enterprise docs list A2UI
+v0.9 and v0.8 (undated); the blog says Gemini supports 0.9.1.

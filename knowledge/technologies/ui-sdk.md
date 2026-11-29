@@ -13,3 +13,6 @@ https://ui-sdk.dev/docs/agents .
 Updated 2026-11-21: latest 0.1.0-beta.13 (2026-11-19), still all pre-release;
 6.3k stars, 688 commits. Launch entry on the docs changelog is 2026-11-12.
 Still no mention of A2UI, AG-UI, json-render, MCP Apps or "generative UI".
+
+Updated 2026-11-29: 0.1.0-beta.19 (27 Nov), still all pre-release; 7.9k stars.
+Permissions and WebMCP wording unchanged.

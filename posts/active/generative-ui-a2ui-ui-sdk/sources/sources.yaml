@@ -303,3 +303,19 @@
     competitor of A2UI. Do not cite figures. Possible reading list for a
     follow-up.
 
+- id: S22
+  title: Gemini Enterprise, register and manage an A2UI agent
+  author: Google Cloud
+  publisher: docs.cloud.google.com
+  date: "accessed 2026-11-29; page undated"
+  url: https://docs.cloud.google.com/gemini/enterprise/docs/a2ui-agents/register-and-manage-an-a2ui-agent
+  source_type: documentation
+  primary_source: true
+  relevance: medium
+  credibility: high
+  claims_supported: ["Claim 3"]
+  notes: >
+    States "Gemini Enterprise supports A2UI versions v0.9 and v0.8." Does not
+    name 0.9.1 or 1.0; the Google Developers Blog post says Gemini supports
+    0.9.1 and Gemini Enterprise is being upgraded to 1.0.
+

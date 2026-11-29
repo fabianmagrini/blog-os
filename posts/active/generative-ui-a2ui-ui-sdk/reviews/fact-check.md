@@ -673,3 +673,58 @@ action_required: "Mark the last clause as my reading or cut it."
 - A2UI Agent SDK source, eval/tests, conformance; the AI SDK tool-approval and policy pages; MCP Apps spec tail (about 30k characters, read only as a summary); the MCP client matrix (MCP Apps column rendered blank).
 - Star counts and release years: the release pages do not show the year; star counts are not cited in v2.
 - Quoted code was compared with the live pages by the checkers; re-copy from the raw files before publication all the same.
+
+## Addendum, 2026-11-29: new and updated claims in v5
+
+Checked by re-reading the pages on 2026-11-29 (three agents). Claims 1 to 53 above are unchanged unless noted.
+
+```yaml
+- claim: "A2UI Python agent SDK was at 0.12.1 on 23 November, after 0.12.0 on 17 November."
+  status: VERIFIED
+  sources: ["github.com/a2ui-project/a2ui/releases"]
+  notes: "a2ui-agent-sdk 0.12.1 and a2ui-core 0.7.1 on 23 Nov 18:48; CLI v0.5.0 (Latest) 23 Nov 19:31; Swift 0.12.0 23 Nov. 0.12.0 was 17 Nov 19:18. Replaces claim 43's gap wording. Year not shown on the page (footer 2026)."
+  action_required: "Re-check on publication day."
+- claim: "UI SDK packages at 0.1.0-beta.19 on 27 November, up from beta.13 on 19 November."
+  status: VERIFIED
+  sources: ["github.com/vercel-labs/ui/releases"]
+  notes: "@ui-sdk/* 0.1.0-beta.19, published 27 Nov 21:22, Pre-release. beta.13 on 19 Nov 12:21 verified earlier. README still says 'UI SDK is in beta'; docs changelog still has one entry (2026-11-12)."
+  action_required: "Re-check on publication day. Replaces claim 26's version."
+- claim: "Gemini Enterprise's own docs list A2UI v0.9 and v0.8, on a page with no date."
+  status: VERIFIED
+  sources: ["docs.cloud.google.com/gemini/enterprise/docs/a2ui-agents/register-and-manage-an-a2ui-agent"]
+  notes: "Page: 'Gemini Enterprise supports A2UI versions v0.9 and v0.8.' It does not name 0.9.1 or 1.0, and shows no last-updated date. The blog (2026-11-11) says Gemini supports 0.9.1 and Gemini Enterprise is being upgraded to 1.0; the two are not necessarily contradictory (different products or dates), so the draft reports both."
+  action_required: "None; keep the two statements attributed."
+- claim: "A2UI's data-binding docs use a reservation example: a value at /reservation/destination with sample 'Kyoto, Japan', and a 'Confirm Reservation' button that sends submit_reservation."
+  status: VERIFIED
+  sources: ["a2ui.org/concepts/data-binding"]
+  notes: "Seen independently by two checkers. The page shows the data model and a v1.0 updateDataModel with path /reservation/destination and value 'Kyoto, Japan'; the button event is submit_reservation with context bound to /reservation/guestEmail. The draft describes the destination as a data-model value, not a field."
+  action_required: "Re-copy the strings from the live page."
+- claim: "Thought experiment: if an agent writes the wrong city, as far as the documents read describe, nothing objects."
+  status: UNVERIFIED
+  sources: ["all A2UI pages read"]
+  notes: "Scoped absence claim, same class as claim 49. It is labelled in the draft as a thought experiment, not an incident."
+  action_required: "Author accepts at Gate 3 together with claim 49."
+- claim: "Recommendation 1: json-render says registering an action does not make it safe to run with arbitrary values (authorize and validate in your handler); A2UI agent-side functions run on the server and can verify things like a booking code."
+  status: VERIFIED
+  sources: ["json-render.dev/docs/jev", "a2ui.org/concepts/catalogs"]
+  notes: "Same sources as claims 27 and 39."
+  action_required: "None."
+- claim: "Recommendation 2: A2UI's eval framework has schema checks, deterministic assertions and a judge that grades against a rubric, built around the project's own datasets; with the judge switched off it passes any sample that cleared the first two stages."
+  status: VERIFIED
+  sources: ["a2ui eval/DESIGN.md", "a2ui.org/roadmap"]
+  notes: "Same as claims 34 to 38."
+  action_required: "None."
+- claim: "Recommendation 3: UI SDK's data-agent-confirm example carries 'Charges $20 to your card for 1,000 credits'; its docs warn that an allow callback that returns true answers for the person."
+  status: VERIFIED
+  sources: ["ui-sdk.dev/docs/agents/connect-an-agent/permissions"]
+  notes: "Same as claims 19 and 20. The example string is on the permissions page."
+  action_required: "None."
+- claim: "Recommendation ordering (values checked where used; evaluate before release; a person confirms consequential actions and sees the values; keep the catalog small and its descriptions precise); 'necessary, not sufficient'; confidence statement."
+  status: OPINION
+  sources: ["(drafted from the evidence in the draft)"]
+  notes: "A drafted opinion for the author to own. The draft says it is a conclusion from the documents, not from running these. Nothing about the author's own experience is claimed."
+  action_required: "Author reads and owns, edits or deletes at Gate 3."
+```
+
+Not re-checked on 2026-11-29: the Tambo shutdown post (different host), the `@assistant-ui/generative-ui` version, UI SDK release notes for beta.14 to beta.17, A2UI `specification/versions.json`, the MCP client matrix's MCP Apps column (blank in extracted text).
+

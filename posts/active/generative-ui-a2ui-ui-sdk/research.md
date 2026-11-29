@@ -21,6 +21,23 @@ All figures were read on 2026-11-15. Star counts are popularity, not quality.
 Several fetches were capped on quote length, so code and JSON samples must be
 re-copied from the live pages before publication.
 
+# Re-check log: 2026-11-29
+
+A2UI: agent-sdk 0.12.1, core 0.7.1, CLI v0.5.0 (Latest), Swift 0.12.0 on 23 Nov;
+roadmap still lists v1.0 Current and "Tool usage as a judge" as roadmap; no
+new wording on whether values reach the model; blog unchanged (Gemini 0.9.1,
+Compose 0.9.1, Lynx 0.9); Gemini Enterprise docs list v0.9 and v0.8 (undated).
+AG-UI: release 2026-11-27 (date-tagged bundles), 1.0 stable spec unchanged.
+UI SDK: 0.1.0-beta.19 (27 Nov), still all pre-release, permissions and WebMCP
+text unchanged. json-render v0.23.2 (19 Nov) unchanged. Tambo banner unchanged
+and stale. MCP Apps spec Stable 2026-01-26; ext-apps SDK 2.x exists with a
+migration guide; the client matrix is community-maintained and its MCP Apps
+column did not extract. AI SDK RSC still "currently experimental". Thesys
+benchmark still pins A2UI v0.9 and json-render 0.19. No official announcements
+dated after 2026-11-21 were found in the vendor indexes read (no open web
+search was available to that checker). A2UI quickstart uses a "Travel A2UI"
+flight-booking sample; the data-binding page has the reservation example.
+
 # Fact-check log: 2026-11-21
 
 Full results: `reviews/fact-check.md`. Resolutions: the "can be updated directly
