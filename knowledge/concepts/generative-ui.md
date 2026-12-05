@@ -28,3 +28,8 @@ SDK versions above. Tambo's banner still reads in the future tense after its
 2026-01-26). Sandbox note: the MCP Apps MUST (`allow-scripts` +
 `allow-same-origin`, different origin) is for the outer proxy; A2UI's guide
 describes the inner View frame (`allow-scripts` only).
+
+Updated 2026-12-05: json-render's README was rewritten (Card and Button example;
+"constrained to a catalog of components and actions you define"); latest still
+v0.23.2. Its docs comment on the catalog `description` field: "Help AI understand
+when to use it". Published as posts/published/generative-ui-a2ui-ui-sdk.

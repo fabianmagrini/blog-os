@@ -23,3 +23,6 @@ model.
 Updated 2026-11-29: agent-sdk 0.12.1, core 0.7.1, CLI v0.5.0, Swift 0.12.0
 (23 Nov). Roadmap unchanged (v1.0 Current). Gemini Enterprise docs list A2UI
 v0.9 and v0.8 (undated); the blog says Gemini supports 0.9.1.
+
+Updated 2026-12-05: agent-sdk 0.13.0, core 0.8.0, a2a 0.5.0, CLI v0.6.0, Swift 0.13.0
+(1 Dec), with breaking-change notes on core 0.8.0 and agent-sdk 0.13.0.

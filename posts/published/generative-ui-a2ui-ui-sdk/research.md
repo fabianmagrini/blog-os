@@ -21,6 +21,16 @@ All figures were read on 2026-11-15. Star counts are popularity, not quality.
 Several fetches were capped on quote length, so code and JSON samples must be
 re-copied from the live pages before publication.
 
+# Re-check log: 2026-12-05 (day of publication)
+
+A2UI: agent-sdk 0.13.0, core 0.8.0, a2a 0.5.0, adk 0.4.0 (Latest badge), CLI v0.6.0,
+Swift 0.13.0 on 1 Dec; breaking-change notes on core 0.8.0 and agent-sdk
+0.13.0; roadmap unchanged. UI SDK 0.1.0-beta.24 (3 Dec, adds angular). json-render
+README rewritten (Card and Button example; "constrained to a catalog of
+components and actions you define"); latest release still v0.23.2 (19 Nov). Tambo
+unchanged and still future tense. AG-UI, MCP Apps, AI SDK, Thesys pins
+unchanged. Details: reviews/fact-check.md (2026-12-05 addendum).
+
 # Re-check log: 2026-11-29
 
 A2UI: agent-sdk 0.12.1, core 0.7.1, CLI v0.5.0 (Latest), Swift 0.12.0 on 23 Nov;

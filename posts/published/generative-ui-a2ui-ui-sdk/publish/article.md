@@ -1,36 +1,8 @@
-<!--
-FINAL candidate for Gate 3 (identical to v5). DRAFT v5, written 2026-11-29: v4 revised to the latest facts, with both author
-placeholders replaced by drafted content. v1 to v4 are kept.
-
-Facts re-checked live on 2026-11-29 (versions and release dates; the A2UI,
-UI SDK, AG-UI, MCP Apps, AI SDK, json-render and Tambo pages): A2UI Python
-agent SDK 0.12.1 and CLI v0.5.0 (23 Nov); UI SDK 0.1.0-beta.19 (27 Nov);
-Gemini Enterprise docs list A2UI v0.9 and v0.8. New claims are in the addendum
-at the end of reviews/fact-check.md.
-
-Drafted content the author must read and own at Gate 3 (no experience was
-invented):
-  - The opening thought experiment, built from A2UI's own reservation example
-    and labelled as a thought experiment, not an incident.
-  - "Where I would spend the effort": a recommendation drawn from the evidence
-    in the draft. It is a drafted opinion, not the author's lived experience.
-  - "How this was checked" says nothing was run first-hand; change it if you
-    try any of these.
-
-Not verifiable, accepted or changed by the author at Gate 3 (absence claims the
-thesis rests on): no runtime content-correctness control found in the documents
-read; no A2UI page says whether data sent back to the agent reaches the model;
-no independent evaluation found in the sources read.
-
-Before publication: re-copy every code block and quote from its live page and
-re-check versions and dates on the day (they change weekly). Not checked: the
-A2UI Agent SDK source, eval tests, the MCP Apps spec tail, the Tambo shutdown
-post, the @assistant-ui/generative-ui version.
--->
-
 # What the Boundary Doesn't Check: Generative UI After A2UI 1.0
 
-On 11 November 2026, Google called A2UI 1.0 "the first stable version" of its open protocol for generative UI. The next day, according to its docs changelog, Vercel Labs introduced UI SDK, which its README calls "a library of behaviors for agents to build the next generation of user interfaces."
+*Published 5 December 2026. Facts are as of 5 December 2026; these projects change weekly.*
+
+On 11 November 2026, Google called A2UI 1.0 "the first stable version" of its open protocol for generative UI. The next day, according to its docs changelog, Vercel Labs introduced UI SDK. Its README describes it as "A library of behaviors for agents to build and drive the next generation of user interfaces."
 
 Both put an agent in front of an interface, and both come with controls meant to keep that safe.
 
@@ -44,7 +16,7 @@ The claim: every runtime control the field offers (a component catalog, a sandbo
 
 ## How this was checked
 
-Everything here comes from each project's documentation and repositories, read on 21 November 2026, with versions and release dates re-checked on 29 November. Nothing was run first-hand. These projects change weekly, so versions and dates are a snapshot. Two of the four cases below (operating components, and writing code with an agent) are documented by a single vendor's library, so they show one design, not a field.
+Everything here comes from each project's documentation and repositories, read on 21 November 2026, with versions, release dates and quotes re-checked on 5 December. Nothing was run first-hand. These projects change weekly, so versions and dates are a snapshot. Two of the four cases below (operating components, and writing code with an agent) are documented by a single vendor's library, so they show one design, not a field.
 
 The claim is about the documents read. Content checks could exist in places this research did not look, so the section "Where content does get checked" says what was found and what would disprove the claim.
 
@@ -54,7 +26,7 @@ There are four cases, and each has a different control. They are a map, not the 
 
 ### The agent generates the interface from a catalog
 
-In A2UI, the agent says what to show and every app draws it with its own components. Its homepage says it "streams declarative JSON data with two-way bindings — never executable code."
+In A2UI, the agent says what to show and every app draws it with its own components. Its homepage says: "Streams declarative JSON data with two-way bindings — never executable code."
 
 Messages are JSON with a `version` field. Components arrive as a flat list in which parent components reference child components by ID, with one component marked `root`. Bindings use paths such as `{"@path": "/reservation/destination"}`, and buttons send actions back to the agent with resolved values.
 
@@ -62,29 +34,31 @@ What can appear is set by a catalog, which the docs call "a collection of compon
 
 Functions carry permissions too. `allowedCallers` says who may call them (the renderer only, by default). An opt-in `requiresUserActivation` flag limits a function to a direct user action, which the docs say stops incoming agent messages from triggering navigation without user intent.
 
-The control exists to stop the model from picking something the app did not allow. json-render, assistant-ui and Tambo work the same way with Zod schemas. json-render's README says "AI can only use components in your catalog." Here is the start of its catalog:
+The control exists to stop the model from picking something the app did not allow. json-render, assistant-ui and Tambo work the same way with Zod schemas. json-render's README says it renders "JSON specs constrained to a catalog of components and actions you define." Here is the catalog from its README example:
 
 ```tsx
-const catalog = defineCatalog(schema, {
+import { defineCatalog } from "@json-render/core";
+import { schema } from "@json-render/react/schema";
+import { z } from "zod";
+
+export const catalog = defineCatalog(schema, {
   components: {
     Card: {
       props: z.object({ title: z.string() }),
-      description: "A card container",
+      slots: ["default"],
+      description: "Container for grouping content",
     },
-    Metric: {
-      props: z.object({
-        label: z.string(),
-        value: z.string(),
-        format: z.enum(["currency", "percent", "number"]).nullable(),
-      }),
-      description: "Display a metric value",
+    Button: {
+      props: z.object({ label: z.string() }),
+      description: "Clickable button that emits a press event",
     },
-    // ...
+  },
+});
 ```
 
-*From the json-render README (Apache-2.0), read 21 November 2026.*
+*From the json-render README (Apache-2.0), read 5 December 2026.*
 
-Notice the `description` strings. They are not validation. They are written for the model to read, and that matters later.
+Notice the `description` strings. They are not validation. The docs' comment on that field reads "Help AI understand when to use it," and the README says `catalog.prompt()` "returns a system prompt describing your components, prop schemas, actions, and the spec format." The descriptions are there for the model, and that matters later.
 
 The Vercel AI SDK takes a smaller step. Its docs define generative UI as "the process of connecting the results of a tool call to a React component." The model picks a tool, and developer code decides which component renders the result.
 
@@ -171,7 +145,7 @@ So whether a given value reaches the model depends on how you build it, and noth
 
 ### The boundary and the model are not separate
 
-It is tempting to treat this as a contest between the boundary and the model. The json-render catalog above shows why it is not. Its descriptions steer the model. My reading is that a catalog with poor descriptions would hurt even a good model, and a good catalog would be wasted on a weak one; the documents do not test this.
+It is tempting to treat this as a contest between the boundary and the model. The json-render catalog above shows why it is not. Its descriptions exist to help the model, according to the docs. My reading is that a catalog with poor descriptions would hurt even a good model, and a good catalog would be wasted on a weak one; the documents do not test this.
 
 A more useful division is worst case against typical case. A boundary caps the worst case, what can appear and what can happen. The model, and any checks you add, set the typical case: whether the choice and the values are right. An agent that picks a registered component and fills it with wrong values has stayed inside every boundary on the map.
 
@@ -179,7 +153,7 @@ A more useful division is worst case against typical case. A boundary caps the w
 
 If the claim is wrong, it should be easy to disprove: find a documented runtime control that checks content correctness. The search for one found a partial counterexample and several leads.
 
-A2UI ships an eval framework. Its roadmap lists, as available today, "an eval framework that scores the project datasets with schema checks, assertions, and an LLM judge." The design document describes three stages: schema and structure; deterministic assertions such as required components and bindings; and an LLM judge that grades the payload against a rubric attached to each sample.
+A2UI ships an eval framework. Its roadmap lists, as available today: "An eval framework that scores the project datasets with schema checks, assertions, and an LLM judge". The design document describes three stages: schema and structure; deterministic assertions such as required components and bindings; and an LLM judge that grades the payload against a rubric attached to each sample.
 
 That last stage is a content-level check. It runs at development time on the project's own datasets, which are encrypted at rest, and its default judge is Gemini. With the judge switched off, the scorer passes any sample that cleared the first two stages. A "tool usage as a judge" feature is on the roadmap, not shipped.
 
@@ -197,9 +171,9 @@ Three costs come with the controls themselves.
 
 **Enforcement location.** `allow` and `data-agent-confirm` run in the page. Authorization that matters still belongs on the server the controls call. This is my reading. The docs do not discuss it.
 
-**Version drift.** A2UI's protocol is 1.0, and its released packages are 0.x, which the release notes show implementing it: the Python agent SDK was at 0.12.1 on 23 November, after 0.12.0 on 17 November. The costs sit in the consumers. The announcement says Gemini supports 0.9.1 today, the Jetpack Compose renderer is at 0.9.1, and ByteDance's Lynx renderer supports 0.9 and is adapting. Gemini Enterprise's own docs list v0.9 and v0.8, on a page with no date. The evolution guide says catalogs written for 0.9 "cannot be used directly" with 1.0. If your catalog is your boundary, it has a migration cost.
+**Version drift.** A2UI's protocol is 1.0, and its released packages are 0.x, which the release notes show implementing it: the Python agent SDK was at 0.13.0 on 1 December, after 0.12.0 on 17 November, and the release notes for the 0.8.0 core and 0.13.0 agent SDK releases include breaking changes. The costs sit in the consumers. The announcement says Gemini supports 0.9.1 today, the Jetpack Compose renderer is at 0.9.1, and ByteDance's Lynx renderer supports 0.9 and is adapting. Gemini Enterprise's own docs list v0.9 and v0.8, on a page with no date. The evolution guide says catalogs written for 0.9 "cannot be used directly" with 1.0. If your catalog is your boundary, it has a migration cost.
 
-Add the usual risks of young projects. UI SDK's README says "UI SDK is in beta," with the `@ui-sdk` packages at 0.1.0-beta.19 on 27 November, up from beta.13 on 19 November. The AI SDK's RSC route is "currently experimental." Tambo's README opens with "Tambo Cloud is shutting down": the hosted API was scheduled to stop after 31 October 2026, and I did not check whether it did.
+Add the usual risks of young projects. UI SDK's README says "UI SDK is in beta," with the `@ui-sdk` packages at 0.1.0-beta.24 on 3 December, up from beta.13 on 19 November. The AI SDK's RSC route is "currently experimental." Tambo's README opens with "Tambo Cloud is shutting down": the hosted API was scheduled to stop after 31 October 2026, and I did not check whether it did.
 
 I found no independent evaluation of reliability, accessibility or security for any of these in the sources read.
 
@@ -238,7 +212,7 @@ Models and protocols will keep changing. The controls on this page decide what a
 
 ## Sources
 
-Read on 2026-11-21, with versions and release dates re-checked on 2026-11-29. Quotation and figures come from these pages.
+Read on 2026-11-21, with versions, release dates and quotes re-checked on 2026-12-05. Quotation and figures come from these pages.
 
 - Google Developers Blog, "A2UI 1.0: Build delightful, fast, reliable, agentic experiences" (2026-11-11): https://developers.googleblog.com/en/a2ui-10-build-delightful-fast-reliable-agentic-experiences/
 - A2UI documentation and repository: https://a2ui.org/ (including the data-binding page) , https://github.com/a2ui-project/a2ui (evolution guide, releases, eval framework: eval/DESIGN.md)

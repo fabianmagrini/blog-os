@@ -1,0 +1,39 @@
+id: generative-ui-a2ui-ui-sdk
+title: >
+  What the Boundary Doesn't Check: Generative UI After A2UI 1.0
+published: 2026-12-05
+status: published
+canonical_url: null   # no site is configured in blog-os; set when the article is posted
+description: >
+  Every runtime control around agent-generated and agent-operated UI limits
+  what an agent can show or do. In the documents read, none checks whether it
+  is correct.
+themes:
+  - frontend-architecture
+  - agentic-engineering
+  - emerging-developer-tools
+audience:
+  - architects
+  - principal-engineers
+  - engineering-leaders
+word_count: 3003
+reading_time_minutes: 14
+facts_as_of: 2026-12-05
+approval:
+  gate_3: >
+    Published on the author's instruction "publish it" on 2026-12-05, after the
+    author was told the article rests on three scoped absence claims and
+    contains drafted content (the opening thought experiment and "Where I would
+    spend the effort"). The author did not edit those sections before
+    publication.
+known_limitations:
+  - "Based on documentation and repositories only; nothing was run first-hand."
+  - "Three scoped absence claims: no runtime content-correctness control found in the documents read; no A2UI page says whether data sent back to the agent reaches the model; no independent evaluation found in the sources read."
+  - "The opening thought experiment and the recommendation section are drafted from the evidence, not from the author's experience."
+  - "Versions and release dates change weekly; they are as of 2026-12-05."
+  - "Not read: A2UI Agent SDK source, eval tests, the MCP Apps spec tail, the Tambo hosted-API status, the @assistant-ui/generative-ui version."
+history:
+  thesis_revisions: [dfc72cb, e47cbfd, 94c7e3e]
+  drafts: [v1, v2, v3, v4, v5, v6, final]
+  reviews: [technical, argument, fact-check]
+files: [article.md, article.html, metadata.yaml, linkedin.md, short-post.md, x-thread.md, diagram-prompts.md, follow-ups.md]

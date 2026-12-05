@@ -728,3 +728,25 @@ Checked by re-reading the pages on 2026-11-29 (three agents). Claims 1 to 53 abo
 
 Not re-checked on 2026-11-29: the Tambo shutdown post (different host), the `@assistant-ui/generative-ui` version, UI SDK release notes for beta.14 to beta.17, A2UI `specification/versions.json`, the MCP client matrix's MCP Apps column (blank in extracted text).
 
+## Addendum, 2026-12-05: day-of check before publication (draft v6)
+
+Read live on 2026-12-05 by three agents; the json-render code was confirmed against the raw README.
+
+| Item | Result | Action taken in v6 |
+|---|---|---|
+| Google blog "the first stable version", "sensitive values never reach the model" | MATCH | None |
+| UI SDK README tagline | DIFFERS: README now reads "A library of behaviors for agents to build and drive the next generation of user interfaces." | Quote replaced |
+| A2UI homepage "Streams declarative JSON data ..." | DIFFERS: capital S | Quote corrected |
+| A2UI roadmap eval-framework sentence | DIFFERS: capital A, no final period | Quote corrected |
+| json-render "AI can only use components in your catalog" | NOT FOUND: README rewritten; now "JSON specs constrained to a catalog of components and actions you define" | Quote replaced |
+| json-render catalog code (Card and Metric) | DIFFERS: README example is now Card and Button with `slots` | Code replaced, matched to the raw README |
+| json-render descriptions are "written for the model" | NOT FOUND as an explicit statement; docs comment says "Help AI understand when to use it"; `catalog.prompt()` "returns a system prompt describing your components, prop schemas, actions, and the spec format" | Claim reworded to what the docs say |
+| A2UI catalog, `Agents place only components you registered.`, `can and cannot do`, `cannot be used directly`, Kyoto / Confirm Reservation / submit_reservation | MATCH | None |
+| UI SDK `allow` warning, `Charges $20 to your card for 1,000 credits`, WAI-ARIA quote, install command, createAgent and act code | MATCH | None |
+| AI SDK definition and "currently experimental"; MCP Apps "Stable (2026-01-26)" and "Host support varies by client"; AG-UI "not a generative UI specification"; Jev "Completion is not a correctness guarantee" | MATCH | None |
+| A2UI Python agent SDK | CHANGED: 0.13.0 on 1 Dec; breaking changes noted in core 0.8.0 and agent SDK 0.13.0 | Updated |
+| UI SDK packages | CHANGED: 0.1.0-beta.24 on 3 Dec | Updated |
+| Gemini Enterprise docs, Google blog Gemini/Compose/Lynx, Tambo banner, json-render v0.23.2, AG-UI 1.0, MCP Apps spec, Thesys pins | UNCHANGED | None |
+
+Notes: A2UI's homepage says "never executable code" and also that generated HTML and JS can run as an MCP App inside an A2UI surface; the article already states that variant. The MCP Apps spec is marked Stable but a deprecation notice says one format "will be removed before GA", a mild tension the article does not rely on. UI SDK's AGENTS.md omits `@latest` and `--skill` in its install command; the article quotes the README command. The Tambo hosted API status remains unverified; the pages still use future tense after the stated dates.
+

@@ -1,0 +1,1 @@
+Every runtime control I found around agent-generated UI (catalogs, sandboxes, permission layers) limits what an agent can show or do. None checks that it is correct. Content is checked by dev-time evals, your own code and people. Documents only. {ARTICLE_URL}

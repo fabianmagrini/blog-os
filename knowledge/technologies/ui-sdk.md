@@ -16,3 +16,6 @@ Still no mention of A2UI, AG-UI, json-render, MCP Apps or "generative UI".
 
 Updated 2026-11-29: 0.1.0-beta.19 (27 Nov), still all pre-release; 7.9k stars.
 Permissions and WebMCP wording unchanged.
+
+Updated 2026-12-05: 0.1.0-beta.24 (3 Dec), angular added; README tagline now
+"build and drive". Still beta, all pre-release.
