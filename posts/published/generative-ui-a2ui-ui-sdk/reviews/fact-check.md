@@ -750,3 +750,7 @@ Read live on 2026-12-05 by three agents; the json-render code was confirmed agai
 
 Notes: A2UI's homepage says "never executable code" and also that generated HTML and JS can run as an MCP App inside an A2UI surface; the article already states that variant. The MCP Apps spec is marked Stable but a deprecation notice says one format "will be removed before GA", a mild tension the article does not rely on. UI SDK's AGENTS.md omits `@latest` and `--skill` in its install command; the article quotes the README command. The Tambo hosted API status remains unverified; the pages still use future tense after the stated dates.
 
+## Addendum, 2026-12-05 (later): widened opening (draft v7)
+
+The opening now maps the field before the two launches. It adds no new facts: the roles named (generate from a catalog: A2UI, json-render, assistant-ui, Tambo, the Vercel AI SDK's tool UIs; trigger a shipped UI: MCP Apps; operate components or write the code: UI SDK; AG-UI as a layer that carries events between an agent and a front end) restate claims 4 to 16, 11 to 15 and 24 above, and "a day apart" restates claims 1 and 2 (A2UI 1.0 on 11 November, UI SDK on 12 November per its docs changelog). Checked mechanically: no quote, URL, number or code block differs from v6.
+

@@ -2,15 +2,15 @@
 
 *Published 5 December 2026. Facts are as of 5 December 2026; these projects change weekly.*
 
-On 11 November 2026, Google called A2UI 1.0 "the first stable version" of its open protocol for generative UI. The next day, according to its docs changelog, Vercel Labs introduced UI SDK. Its README describes it as "A library of behaviors for agents to build and drive the next generation of user interfaces."
+Generative UI is not one thing. In some projects an agent generates the interface from components the app registered (A2UI, json-render, assistant-ui, Tambo, the Vercel AI SDK's tool UIs). In MCP Apps it triggers an interface a developer shipped. In UI SDK it operates components already on the page, or writes the code for them. AG-UI is a different layer: it carries events between an agent and a front end.
 
-Both put an agent in front of an interface, and both come with controls meant to keep that safe.
+Each job comes with controls meant to keep it safe. Two launches a day apart in November 2026 show how different the jobs are. On 11 November, Google called A2UI 1.0 "the first stable version" of its open protocol for generative UI. The next day, according to its docs changelog, Vercel Labs introduced UI SDK. Its README describes it as "A library of behaviors for agents to build and drive the next generation of user interfaces."
 
 Picture the reservation screen from A2UI's own data-binding docs: a data model with a destination at `/reservation/destination` (the docs' sample value is "Kyoto, Japan") and a "Confirm Reservation" button that sends `submit_reservation`. Now suppose the agent fills in the wrong city. This is a thought experiment built from the docs' example, not an incident anyone reported.
 
 Say the app registered the components involved. The value is a valid string, the binding is legal and the action is permitted. As far as the documents read describe, nothing objects. The user is shown a confirmation screen for the wrong trip, and every control has done its job.
 
-This piece skips "which is better" and asks what those controls actually check.
+This piece skips "which is better" and asks what the controls in all four cases actually check.
 
 The claim: every runtime control the field offers (a component catalog, a sandbox, a permission layer) limits what an agent can show or do, not whether what it shows is correct. In the documents read, correctness is left to offline evaluation (checks run during development, not on live output) and to checks you write yourself. The reliability work that matters sits outside the boundary.
 

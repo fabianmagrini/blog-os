@@ -16,7 +16,7 @@ audience:
   - architects
   - principal-engineers
   - engineering-leaders
-word_count: 3003
+word_count: 3072
 reading_time_minutes: 14
 facts_as_of: 2026-12-05
 approval:
@@ -34,6 +34,6 @@ known_limitations:
   - "Not read: A2UI Agent SDK source, eval tests, the MCP Apps spec tail, the Tambo hosted-API status, the @assistant-ui/generative-ui version."
 history:
   thesis_revisions: [dfc72cb, e47cbfd, 94c7e3e]
-  drafts: [v1, v2, v3, v4, v5, v6, final]
+  drafts: [v1, v2, v3, v4, v5, v6, v7, final]
   reviews: [technical, argument, fact-check]
 files: [article.md, article.html, metadata.yaml, linkedin.md, short-post.md, x-thread.md, diagram-prompts.md, follow-ups.md]
