@@ -179,7 +179,7 @@
   status: shortlisted
 
 - id: idea-005
-  working_title: "What the Boundary Doesn't Check: Generative UI After A2UI 1.0"
+  working_title: "The Generative UI Landscape: What the Controls Check, and What They Leave to You"
   question: >
     As A2UI 1.0 and libraries like Vercel Labs' UI SDK arrive, what do the
     controls around an agent and an interface actually constrain, and what do

@@ -19,7 +19,7 @@ whether data sent back to the agent reaches the model; no independent
 evaluation found in the sources read.
 -->
 
-# What the Boundary Doesn't Check: Generative UI After A2UI 1.0
+# The Generative UI Landscape: What the Controls Check, and What They Leave to You
 
 On 11 November 2026, Google called A2UI 1.0 "the first stable version" of its open protocol for generative UI. The next day, according to its docs changelog, Vercel Labs introduced UI SDK. Its README describes it as "A library of behaviors for agents to build and drive the next generation of user interfaces."
 

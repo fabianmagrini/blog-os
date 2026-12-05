@@ -16,7 +16,7 @@ wording below.
 
 ## Working title
 
-What the Boundary Doesn't Check: Generative UI After A2UI 1.0
+The Generative UI Landscape: What the Controls Check, and What They Leave to You
 
 ## Question
 
